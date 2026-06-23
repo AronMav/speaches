@@ -29,6 +29,9 @@ from speaches.routers.chat import (
 from speaches.routers.diarization import (
     router as diarization_router,
 )
+from speaches.routers.diarized_transcription import (
+    router as diarized_transcription_router,
+)
 from speaches.routers.misc import (
     public_router as misc_public_router,
 )
@@ -171,6 +174,7 @@ def create_app() -> FastAPI:
     app.include_router(speech_embedding_router, dependencies=http_dependencies)
     app.include_router(vad_router, dependencies=http_dependencies)
     app.include_router(diarization_router, dependencies=http_dependencies)
+    app.include_router(diarized_transcription_router, dependencies=http_dependencies)
 
     # WebSocket router WITHOUT authentication (handles its own)
     app.include_router(realtime_ws_router)
